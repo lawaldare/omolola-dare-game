@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #fdf3f4;
   --bg-2: #ffe9ec;
   --card: #ffffff;
@@ -17,26 +17,6 @@
   --green-soft: #dcf3e7;
   --shadow: 0 18px 44px rgba(143, 10, 32, 0.14);
   --radius: 24px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1d0d13;
-    --bg-2: #2a1019;
-    --card: #2e1620;
-    --ink: #fff2f4;
-    --muted: #d8aeb9;
-    --line: #4d2735;
-    --red: #ff4d68;
-    --red-dark: #ff8296;
-    --red-soft: #4a1622;
-    --plum: #c99aff;
-    --plum-soft: #3a2354;
-    --gold: #f2c14e;
-    --gold-soft: #453311;
-    --green: #5fd69a;
-    --green-soft: #123b29;
-    --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-  }
 }
 * {
   box-sizing: border-box;
@@ -113,11 +93,6 @@ body {
 .avatar.omolola {
   background: var(--plum);
 }
-@media (prefers-color-scheme: dark) {
-  .avatar.omolola {
-    color: #24102f;
-  }
-}
 .player .name {
   font-weight: 900;
   font-size: 1.05rem;
@@ -191,18 +166,6 @@ body {
   );
   opacity: 0.85;
 }
-@media (prefers-color-scheme: dark) {
-  .scarf {
-    background: repeating-linear-gradient(
-      90deg,
-      var(--red) 0 26px,
-      #f6dfe4 26px 34px,
-      var(--gold) 34px 40px,
-      #f6dfe4 40px 48px
-    );
-  }
-}
-
 .undo-row {
   display: flex;
   justify-content: space-between;
@@ -629,11 +592,6 @@ button {
   background: var(--gold);
   color: #fff;
 }
-@media (prefers-color-scheme: dark) {
-  .cat-pill.final {
-    color: #241a02;
-  }
-}
 .points {
   font-weight: 900;
   color: var(--muted);
@@ -883,15 +841,6 @@ button {
 .option-btn.wrong .option-mark {
   color: var(--red);
 }
-@media (prefers-color-scheme: dark) {
-  .option-btn.selected .option-letter {
-    color: #24102f;
-  }
-  .option-btn.correct .option-letter {
-    color: #06281a;
-  }
-}
-
 /* ---------- final ---------- */
 .center {
   text-align: center;
