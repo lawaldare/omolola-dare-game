@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Rapid Quiz for Two</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="scoreboard" aria-label="Score">
+        <div class="score-row">
+          <div class="player">
+            <div class="avatar dare" aria-hidden="true">D</div>
+            <div>
+              <div class="name">Dare</div>
+              <div class="sub">Cambridge</div>
+            </div>
+            <div class="score dare" id="scoreDare">0</div>
+          </div>
+          <div class="round-label">
+            <strong id="roundLabel">Ready?</strong
+            ><span id="roundSub">15 questions</span>
+          </div>
+          <div class="player right">
+            <div class="avatar omolola" aria-hidden="true">O</div>
+            <div>
+              <div class="name">Omolola</div>
+              <div class="sub">Nigeria</div>
+            </div>
+            <div class="score omolola" id="scoreOmolola">0</div>
+          </div>
+        </div>
+        <div
+          class="progress"
+          role="progressbar"
+          aria-label="Quiz progress"
+          aria-valuemin="0"
+          aria-valuemax="15"
+          aria-valuenow="0"
+          id="progressBar">
+          <div id="progressFill"></div>
+        </div>
+        <div class="scarf" aria-hidden="true"></div>
+      </header>
+
+      <div class="undo-row">
+        <button
+          class="stop-btn hidden"
+          id="stopBtn"
+          type="button"
+          aria-haspopup="dialog">
+          ■ Stop game
+        </button>
+        <button class="undo-btn hidden" id="undoBtn" type="button">
+          ↩ Undo last tap
+        </button>
+      </div>
+
+      <!-- START -->
+      <main class="card" id="startScreen">
+        <span class="pill"
+          >♥ From your real chats · Cambridge ↔ Nigeria · one screen, two
+          hearts</span
+        >
+        <h1 style="margin-top: 18px">
+          Hey chief — ready to play <span class="accent">with Omolola?</span>
+        </h1>
+        <p class="lede">
+          Share your screen on your WhatsApp video call. Every question comes
+          from <strong>your actual WhatsApp chats</strong>, with four options —
+          and the <strong>real answer is always one of them</strong>. Pick, and
+          you’ll know straight away if you’re right or wrong. No sign-in, no
+          second phone needed. Twelve rapid questions, then a double-points
+          Final Challenge, all in about ten minutes.
+        </p>
+
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span
+            ><span
+              ><strong>Answer about each other.</strong> Questions about Dare go
+              to Omolola, questions about Omolola go to Dare, and questions
+              about you both alternate — six turns each in the rapid round. Tap
+              A, B, C or D: the real answer from your chats is always in the
+              options.</span
+            >
+          </li>
+          <li>
+            <span class="step-num">2</span
+            ><span
+              ><strong>Right or wrong, instantly.</strong> The correct option
+              turns green (and a wrong pick turns red), with the date it
+              happened in your chat. Scoring is automatic — no arguing,
+              chief!</span
+            >
+          </li>
+          <li>
+            <span class="step-num">3</span
+            ><span
+              ><strong>Finish strong.</strong> The Final Challenge is double
+              points. Highest score wins — but either way, it’s 100/100.</span
+            >
+          </li>
+        </ol>
+
+        <div class="cats">
+          <div class="cat faith">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true">
+              <path d="M12 3v18M7 8h10" />
+            </svg>
+            <div>
+              <h3>Faith</h3>
+              <p>Your faith, prayer &amp; church group</p>
+            </div>
+          </div>
+          <div class="cat liverpool">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path
+                d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7zM12 3v4M5.5 8.5L9 9.2M18.5 8.5L15 9.2M7 19l3.1-6.2M17 19l-3.1-6.2" />
+            </svg>
+            <div>
+              <h3>Liverpool</h3>
+              <p>Reds romance &amp; matchdays together</p>
+            </div>
+          </div>
+          <div class="cat kindness">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z"
+                transform="scale(.92) translate(1 0)" />
+            </svg>
+            <div>
+              <h3>Kindness &amp; Empathy</h3>
+              <p>Kind words, support &amp; 100/100</p>
+            </div>
+          </div>
+          <div class="cat us">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+              <path
+                d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z" />
+              <path d="M4 18V5.5M20 18H6.5" />
+            </svg>
+            <div>
+              <h3>Us / Our Story</h3>
+              <p>Day one, pet names &amp; sweet moments</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="final-note">
+          <strong>Final Challenge:</strong> 3 questions at double points, drawn
+          from the trickiest corners of your chats.
+        </div>
+
+        <label class="timer-toggle" for="timerToggle">
+          <span>
+            <span class="t-title">30-second timer</span>
+            <span class="t-sub" style="display: block"
+              >Keeps it rapid-fire. Turn it off for a slower, chatty
+              round.</span
+            >
+          </span>
+          <span class="switch">
+            <input
+              type="checkbox"
+              id="timerToggle"
+              checked
+              aria-label="30-second timer" />
+          </span>
+        </label>
+
+        <button class="btn btn-primary start-btn" id="startBtn" type="button">
+          Start the quiz ♥
+        </button>
+        <p class="meta-line" id="poolMeta"></p>
+      </main>
+
+      <!-- QUIZ -->
+      <main class="card hidden" id="quizScreen" aria-live="polite">
+        <div class="feedback" id="feedback"></div>
+        <div class="q-top">
+          <span class="cat-pill" id="catPill"></span>
+          <span class="points" id="pointsLabel"></span>
+        </div>
+        <span class="turn" id="turnBadge"></span>
+        <p class="prompt" id="promptText"></p>
+        <p class="instruction" id="instructionText"></p>
+        <div class="options" id="options"></div>
+
+        <div class="timer hidden" id="timerBox">
+          <div class="timer-head">
+            <span
+              ><span class="timer-num" id="timerNum">30</span>
+              <span class="timer-label">seconds</span></span
+            >
+            <button class="pause-btn" id="pauseBtn" type="button">Pause</button>
+          </div>
+          <div class="timer-track" aria-hidden="true">
+            <div id="timerFill"></div>
+          </div>
+          <p class="time-up" id="timeUp">
+            Time’s up — lock in that answer, no more thinking!
+          </p>
+        </div>
+
+        <div class="answer-box" id="answerBox">
+          <div class="a-label">The answer</div>
+          <div class="a-text" id="answerText"></div>
+        </div>
+
+        <div class="actions" id="actions"></div>
+        <div class="skip-row">
+          <button class="skip-btn" id="skipBtn" type="button">
+            Skip this one (no points)
+          </button>
+        </div>
+      </main>
+
+      <!-- FINAL INTRO -->
+      <main class="card hidden center" id="finalIntroScreen">
+        <div class="feedback" id="feedbackIntro"></div>
+        <span class="pill">★ Double points from here</span>
+        <h2 style="font-size: clamp(2rem, 6.5vw, 2.9rem); margin-top: 18px">
+          The Final Challenge
+        </h2>
+        <p
+          class="lede"
+          style="max-width: 32em; margin-left: auto; margin-right: auto">
+          Three questions left, each worth <strong>double points</strong> — and
+          every answer is hiding in your chats. Right or wrong shows the moment
+          you tap. Because this was never really 50/50, was it?
+          <strong>100/100.</strong>
+        </p>
+        <p
+          class="lede"
+          id="introScoreLine"
+          style="font-weight: 900; color: var(--ink)"></p>
+        <div class="actions">
+          <button
+            class="btn btn-primary"
+            id="beginFinalBtn"
+            type="button"
+            style="min-height: 68px; font-size: 1.25rem">
+            Begin the finale ★
+          </button>
+        </div>
+      </main>
+
+      <!-- FINAL -->
+      <main class="card hidden center" id="finalScreen">
+        <div class="hearts" id="hearts" aria-hidden="true"></div>
+        <svg
+          class="big-heart"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true">
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+        <h2
+          id="finalTitle"
+          style="font-size: clamp(2rem, 6.5vw, 2.9rem); margin-top: 14px"></h2>
+
+        <div class="final-scores">
+          <div class="final-player">
+            <div class="avatar dare" aria-hidden="true">D</div>
+            <div class="name">Dare</div>
+            <div class="final-num dare" id="finalDare">0</div>
+            <div class="detail" id="detailDare"></div>
+          </div>
+          <div class="vs">vs</div>
+          <div class="final-player">
+            <div class="avatar omolola" aria-hidden="true">O</div>
+            <div class="name">Omolola</div>
+            <div class="final-num omolola" id="finalOmolola">0</div>
+            <div class="detail" id="detailOmolola"></div>
+          </div>
+        </div>
+
+        <p class="verdict" id="verdictText"></p>
+        <div class="combined" id="combinedText"></div>
+
+        <div class="actions" style="margin-top: 26px">
+          <button
+            class="btn btn-primary"
+            id="playAgainBtn"
+            type="button"
+            style="min-height: 68px; font-size: 1.25rem">
+            Play again — fresh questions ♥
+          </button>
+          <button class="btn btn-ghost" id="backBtn" type="button">
+            Back to the start
+          </button>
+        </div>
+        <p class="meta-line">
+          You’ll never walk alone — especially not on quiz night.
+        </p>
+      </main>
+
+      <!-- STOPPED -->
+      <main class="card hidden center" id="stoppedScreen">
+        <div class="stop-icon" aria-hidden="true">■</div>
+        <h2
+          id="stoppedTitle"
+          tabindex="-1"
+          style="font-size: clamp(2rem, 6.5vw, 2.9rem); margin-top: 14px">
+          Game stopped
+        </h2>
+        <p class="lede" id="stoppedMeta"></p>
+
+        <div class="final-scores">
+          <div class="final-player">
+            <div class="avatar dare" aria-hidden="true">D</div>
+            <div class="name">Dare</div>
+            <div class="final-num dare" id="stoppedDare">0</div>
+            <div class="detail" id="stoppedDetailDare"></div>
+          </div>
+          <div class="vs">vs</div>
+          <div class="final-player">
+            <div class="avatar omolola" aria-hidden="true">O</div>
+            <div class="name">Omolola</div>
+            <div class="final-num omolola" id="stoppedOmolola">0</div>
+            <div class="detail" id="stoppedDetailOmolola"></div>
+          </div>
+        </div>
+
+        <div class="combined" id="stoppedLeader"></div>
+
+        <div class="actions" style="margin-top: 26px">
+          <button
+            class="btn btn-primary"
+            id="stoppedPlayAgainBtn"
+            type="button"
+            style="min-height: 68px; font-size: 1.25rem">
+            Play again — fresh questions ♥
+          </button>
+          <button class="btn btn-ghost" id="stoppedBackBtn" type="button">
+            Back to the start
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <div class="confirm-overlay hidden" id="stopConfirm">
+      <div
+        class="confirm-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="stopConfirmTitle"
+        aria-describedby="stopConfirmText">
+        <h2 id="stopConfirmTitle">Stop game?</h2>
+        <p id="stopConfirmText">
+          You’ll see the score so far, then you can play again with fresh
+          questions or head back to the start.
+        </p>
+        <div class="confirm-actions">
+          <button class="btn btn-primary" id="keepPlayingBtn" type="button">
+            Keep playing
+          </button>
+          <button
+            class="btn btn-stop-confirm"
+            id="confirmStopBtn"
+            type="button">
+            Stop game
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
